@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Pastel Ceramica – Acasă</title>
+<link rel="stylesheet" href="css/base.css">
+<style>
+/* hero mosaic */
+.hero { padding-top: var(--gap); }
+.hero .mosaic { grid-template-rows: 440px 224px; }
+.hero-copy { grid-column: 1 / span 6; grid-row: 1 / span 2; padding: 56px 56px 44px; display: flex; flex-direction: column; }
+.hero-copy h1 { font-size: 100px; line-height: 0.96; margin-top: 28px; letter-spacing: -0.03em; }
+.hero-copy p { font-size: 18px; line-height: 1.55; color: var(--ink-2); max-width: 470px; margin-top: 28px; }
+.hero-copy .cta { display: flex; gap: 10px; margin-top: 36px; }
+.hero-copy .brands { margin-top: auto; padding-top: 24px; border-top: 1px solid var(--line-soft); display: flex; gap: 22px; align-items: baseline; font-size: 13px; color: var(--ink-3); }
+.hero-copy .brands b { font-family: var(--serif); font-weight: 400; font-size: 17px; color: var(--ink-2); letter-spacing: 0; }
+.hero-photo { grid-column: 7 / span 6; grid-row: 1; }
+.hero-photo .cap { position: absolute; left: 16px; bottom: 16px; display: flex; gap: 6px; }
+.hero-photo .dots { position: absolute; right: 16px; bottom: 16px; display: flex; gap: 6px; }
+.hero-photo .dots .round { width: 40px; height: 40px; }
+.hero-a { grid-column: 7 / span 3; grid-row: 2; padding: 26px 28px; display: flex; flex-direction: column; }
+.hero-b { grid-column: 10 / span 3; grid-row: 2; padding: 26px 28px; display: flex; flex-direction: column; }
+.hero-a .big { font-family: var(--serif); font-variation-settings: "SOFT" 100, "opsz" 144; font-weight: 300; font-size: 76px; line-height: 0.9; letter-spacing: -0.04em; margin-top: 12px; display: flex; align-items: baseline; gap: 10px; }
+.hero-a .big small { font-size: 22px; letter-spacing: -0.01em; font-style: italic; }
+.hero-a p, .hero-b p { font-size: 14.5px; line-height: 1.45; margin-top: 8px; color: var(--ink-2); }
+.hero-b h3 { font-family: var(--serif); font-variation-settings: "SOFT" 100, "opsz" 72; font-weight: 400; font-size: 26px; line-height: 1.12; letter-spacing: -0.01em; margin-top: 10px; }
+.hero-a .link, .hero-b .link { margin-top: auto; align-self: flex-start; font-size: 14px; }
+
+/* categories */
+.cats { margin-top: var(--gap); grid-template-columns: repeat(4, 1fr); }
+.cat { display: flex; flex-direction: column; }
+.cat .ph { height: 300px; }
+.cat .lbl { padding: 22px 24px 24px; display: flex; align-items: flex-end; justify-content: space-between; }
+.cat h3 { font-family: var(--serif); font-variation-settings: "SOFT" 100, "opsz" 72; font-weight: 400; font-size: 28px; line-height: 1.1; letter-spacing: -0.015em; }
+.cat span.n { display: block; font-size: 13.5px; color: var(--ink-2); margin-top: 6px; }
+
+/* usp strip */
+.usp { margin-top: var(--gap); grid-template-columns: repeat(4, 1fr); }
+.usp .tile { padding: 22px 24px; display: flex; gap: 16px; align-items: center; }
+.usp b { display: block; font-size: 15px; font-weight: 600; }
+.usp span { font-size: 13.5px; color: var(--ink-2); }
+
+/* products row */
+.tabs { display: flex; gap: 8px; }
+.prods { grid-template-columns: repeat(4, 1fr); }
+
+/* 360 + rooms */
+.viz { grid-template-columns: repeat(12, 1fr); }
+.viz-main { grid-column: span 8; height: 480px; padding: 56px; display: flex; flex-direction: column; justify-content: center; }
+.viz-main h2 { font-size: 52px; line-height: 1.04; max-width: 520px; margin-top: 14px; }
+.viz-main p { max-width: 440px; margin-top: 18px; color: #4b4763; font-size: 17px; }
+.viz-main .cta { margin-top: 30px; display: flex; gap: 22px; align-items: center; }
+.viz-main .hand { position: absolute; right: 36px; bottom: -40px; width: 330px; height: auto; }
+.viz-main .hand img { height: auto; }
+.viz-main .ring { position: absolute; right: -40px; top: 50%; width: 520px; height: 520px; margin-top: -260px; border-radius: 50%; border: 1px solid rgba(31,28,25,.16); }
+.viz-main .ring.r2 { width: 380px; height: 380px; margin-top: -190px; right: 30px; }
+.viz-side { grid-column: span 4; height: 480px; }
+.viz-side .cap { position: absolute; left: 16px; right: 16px; bottom: 16px; background: var(--paper); border-radius: var(--r); padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.viz-side .cap b { font-family: var(--serif); font-weight: 400; font-size: 21px; letter-spacing: -0.01em; display: block; line-height: 1.15; }
+.viz-side .cap div span { font-size: 13px; color: var(--ink-2); }
+
+.rooms { grid-template-columns: repeat(12, 1fr); grid-template-rows: 300px 300px; }
+.room { position: relative; }
+.room .lab { position: absolute; left: 16px; bottom: 16px; background: var(--paper); height: 44px; padding: 0 8px 0 18px; border-radius: 999px; display: inline-flex; align-items: center; gap: 12px; font-weight: 600; font-size: 15px; }
+.room .lab i { width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--paper); display: grid; place-items: center; }
+.room .lab .ico { width: 14px; height: 14px; }
+.room .lab small { font-weight: 400; color: var(--ink-2); font-size: 13.5px; }
+
+/* wellness feature */
+.well { grid-template-columns: repeat(12, 1fr); }
+.well-photo { grid-column: span 7; height: 520px; }
+.well-copy { grid-column: span 5; padding: 52px; display: flex; flex-direction: column; }
+.well-copy h2 { font-size: 48px; line-height: 1.05; margin-top: 14px; }
+.well-copy p { color: #c9c1b4; margin-top: 18px; max-width: 420px; }
+.specs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 32px; border-top: 1px solid #3f3a34; }
+.specs div { padding: 18px 0 0; }
+.specs b { display: block; font-family: var(--serif); font-variation-settings: "SOFT" 100, "opsz" 72; font-weight: 300; font-size: 38px; line-height: 1; letter-spacing: -0.02em; }
+.specs span { font-size: 12.5px; color: #a59d90; letter-spacing: .04em; }
+.well-copy .cta { margin-top: auto; display: flex; gap: 22px; align-items: center; }
+
+/* portfolio */
+.port { grid-template-columns: repeat(3, 1fr); }
+.proj .ph { height: 440px; }
+.proj .body { padding: 22px 24px 24px; }
+.proj h3 { font-family: var(--serif); font-variation-settings: "SOFT" 100, "opsz" 72; font-weight: 400; font-size: 24px; letter-spacing: -0.01em; line-height: 1.15; }
+.proj p { font-size: 14.5px; color: var(--ink-2); margin-top: 8px; }
+.proj .who { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line-soft); display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-2); }
+.proj .who b { color: var(--ink); font-weight: 600; }
+
+/* brands */
+.brandbar { margin-top: var(--gap); padding: 30px 40px; display: flex; align-items: center; justify-content: space-between; }
+.brandbar .eyebrow { max-width: 120px; line-height: 1.5; }
+.brandbar b { font-family: var(--serif); font-variation-settings: "SOFT" 0, "opsz" 72; font-weight: 400; font-size: 25px; letter-spacing: 0.01em; color: var(--ink-2); }
+
+/* showrooms */
+.shows { grid-template-columns: repeat(3, 1fr); }
+.show { padding: 36px; display: flex; flex-direction: column; min-height: 340px; }
+.show h3 { font-family: var(--serif); font-variation-settings: "SOFT" 100, "opsz" 144; font-weight: 300; font-size: 48px; line-height: 1; letter-spacing: -0.02em; margin-top: 12px; }
+.show ul { margin-top: 26px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
+.show li { display: flex; gap: 12px; align-items: flex-start; }
+.show li .ico { width: 18px; height: 18px; margin-top: 2px; }
+.show .cta { margin-top: auto; padding-top: 28px; display: flex; gap: 20px; align-items: center; }
+
+/* journal */
+.journal { grid-template-columns: 1.35fr 1fr 1fr; }
+.post .ph { height: 320px; }
+.post .body { padding: 24px 26px 28px; }
+.post h3 { font-family: var(--serif); font-variation-settings: "SOFT" 100, "opsz" 72; font-weight: 400; font-size: 26px; line-height: 1.15; letter-spacing: -0.01em; margin-top: 12px; }
+.post p { font-size: 14.5px; color: var(--ink-2); margin-top: 10px; }
+.post .link { margin-top: 20px; font-size: 14px; }
+</style>
+</head>
+<body>
+
+
+<div class="util"><div class="wrap">
+  <ul>
+    <li><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h4.5L21 12.5V16h-8z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg> Livrare paletizată în toată țara</li>
+    <li><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="11" height="11"/><path d="M9 15v5h11V9h-5"/></svg> Mostre disponibile în showroom</li>
+  </ul>
+  <ul>
+    <li><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.9-6.5-11a6.5 6.5 0 0 1 13 0c0 5.1-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg> Showroomuri: <b>Timișoara<i class="d">·</i>Arad<i class="d">·</i>Cluj</b></li>
+    <li><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> L–V 09–18<i class="d">·</i>S 10–14</li>
+    <li><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5V19a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg> <b>0726 255 902</b></li>
+  </ul>
+</div></div>
+<header class="head"><div class="wrap">
+  <div class="head-top">
+    
+  <a class="logo" href="#">
+    <span class="logo-mark"><i></i><i></i><i></i><i></i></span>
+    <span class="logo-type">PASTEL CERAMICA<span>Timișoara<i class="d">·</i>Arad<i class="d">·</i>Cluj</span></span>
+  </a>
+    <div class="search"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Caută produse, colecții sau branduri…<kbd>Caută</kbd></div>
+    <div class="acts">
+      <a href="#" class="v360"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="4"/><path d="M12 3c2.5 2.5 2.5 15.5 0 18M12 3c-2.5 2.5-2.5 15.5 0 18"/></svg> Vizualizator 360°</a>
+      <a href="#"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg> Cont</a>
+      <a href="#"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg></a>
+      <a href="#"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="count">2</span> Coș</a>
+    </div>
+  </div>
+  <div class="head-nav">
+    <nav class="nav">
+      <a href="#" class=" ">Gresie și Faianță<svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a><a href="#" class=" ">Obiecte Sanitare<svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a><a href="#" class=" ">Mobilier Baie<svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a><a href="#" class=" ">Parchet<svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a><a href="#" class=" ">Branduri</a><a href="#" class=" promo">Promoții</a>
+    </nav>
+    <nav class="nav sec2"><a href="#">Inspirație</a><a href="#">Portofoliu</a><a href="#">Showroomuri</a><a href="#">Contact</a></nav>
+  </div>
+</div></header>
+
+<section class="hero wrap">
+  <div class="grid g12 mosaic">
+    <div class="tile hero-copy">
+      <div class="eyebrow">Showroom &amp; magazin online</div>
+      <h1 class="serif">Îndrăznește<br>să fii <em>diferit.</em></h1>
+      <p>Gresie și faianță din Italia și Spania, obiecte sanitare, mobilier de baie și parchet Haro. Comandă online sau vino să le vezi și să le atingi în showroomurile noastre.</p>
+      <div class="cta">
+        <a class="btn">Descoperă colecțiile <svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="4"/><path d="M12 3c2.5 2.5 2.5 15.5 0 18M12 3c-2.5 2.5-2.5 15.5 0 18"/></svg> Vizualizator 360°</a>
+      </div>
+      <div class="brands"><span>Branduri partenere</span><b>Marazzi</b><b>Apavisa</b><b>Grespania</b><b>Haro</b><b>Kerasan</b></div>
+    </div>
+    <div class="tile hero-photo">
+      <img src="img/home-01.jpg" alt="" style="object-position: 50% 62%">
+      <div class="cap"><span class="tag">Colecția Fluid</span><span class="tag dark">Plăci format mare</span></div>
+      <div class="dots"><span class="round paper"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></span><span class="round paper"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></div>
+    </div>
+    <div class="tile clay hero-a">
+      <div class="eyebrow">Promoții de sezon</div>
+      <div class="big"><small>până la</small>−20%</div>
+      <p>la colecții selectate de gresie și parchet.</p>
+      <a class="link">Vezi ofertele <svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="tile sage hero-b">
+      <div class="eyebrow">Showroom</div>
+      <h3>Vezi, atinge, compară. Te așteptăm cu mostre și idei.</h3>
+      <a class="link">Programează o vizită <svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+
+  <div class="grid cats">
+    
+    <a class="tile clay cat">
+      <div class="ph"><img src="img/gresie-04.jpg" alt="" style="object-position:50% 55%"></div>
+      <div class="lbl"><div><h3>Gresie și Faianță</h3><span class="n">25 de colecții<i class="d">·</i>8 branduri</span></div><span class="round"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+    </a>
+    <a class="tile sky cat">
+      <div class="ph"><img src="img/sanitare-11.jpg" alt="" style="object-position:50% 60%"></div>
+      <div class="lbl"><div><h3>Obiecte Sanitare</h3><span class="n">Lavoare, vase WC, căzi, baterii</span></div><span class="round"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+    </a>
+    <a class="tile sage cat">
+      <div class="ph"><img src="img/mobilier-06.jpg" alt="" style="object-position:50% 40%"></div>
+      <div class="lbl"><div><h3>Mobilier Baie</h3><span class="n">Visobath<i class="d">·</i>Taberner</span></div><span class="round"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+    </a>
+    <a class="tile sand cat">
+      <div class="ph"><img src="img/parchet-06.jpg" alt="" style="object-position:50% 70%"></div>
+      <div class="lbl"><div><h3>Parchet</h3><span class="n">Haro<i class="d">·</i>made in Germany</span></div><span class="round"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+    </a>
+  </div>
+
+  <div class="grid usp">
+    <div class="tile"><svg class="ico lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h4.5L21 12.5V16h-8z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><div><b>Livrare în toată țara</b><span>Transport paletizat, asigurat</span></div></div><div class="tile"><svg class="ico lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v10h16V10M3 10l2-6h14l2 6M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M10 20v-5h4v5"/></svg><div><b>3 showroomuri</b><span>Timișoara, Arad și Cluj</span></div></div><div class="tile"><svg class="ico lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16 16 3l5 5L8 21l-5-5Z"/><path d="m7 12 2 2M10 9l2 2M13 6l2 2"/></svg><div><b>Consultanță gratuită</b><span>Calcul de necesar și sfaturi de amenajare</span></div></div><div class="tile"><svg class="ico lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.3 2.9 7.7 7 9.5 4.1-1.8 7-5.2 7-9.5V6l-7-3Z"/><path d="m9 12 2.2 2.2L15 10.5"/></svg><div><b>Plată securizată</b><span>Card online, transfer bancar sau în showroom</span></div></div>
+  </div>
+</section>
+
+<section class="sec wrap">
+  <div class="sec-head">
+    <div><div class="eyebrow">Noutăți în magazin</div><h2 class="serif">Colecții <em>noi</em></h2></div>
+    <div class="tabs"><span class="chip on">Toate</span><span class="chip">Gresie</span><span class="chip">Faianță</span><span class="chip">Parchet</span><span class="chip">Sanitare</span><span class="chip">Mobilier</span></div>
+  </div>
+  <div class="grid prods">
+<article class="card">
+  <div class="ph">
+    <img src="img/gresie-03.jpg" alt="" style="">
+    <div class="tags"><span class="tag sale">−15%</span><span class="tag v360">360°</span></div>
+    <span class="fav"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg></span>
+  </div>
+  <div class="body">
+    <div class="brand">Marazzi</div>
+    <h3>Allmarble Saint Laurent</h3>
+    <div class="meta">Gresie porțelanată<i class="d">·</i>60×120 cm<i class="d">·</i>Lux</div>
+    
+    <div class="foot">
+      <div class="price sale">de la <s class="num">259,00</s><b>219,00 lei</b> / m²</div>
+      <div class="sw"><i style="background:#1d1d1f"></i><i style="background:#e9e6df"></i><i style="background:#b9a78f"></i></div>
+    </div>
+  </div>
+</article>
+<article class="card">
+  <div class="ph">
+    <img src="img/gresie-13.jpg" alt="" style="">
+    <div class="tags"><span class="tag ">Nou</span></div>
+    <span class="fav"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg></span>
+  </div>
+  <div class="body">
+    <div class="brand">Apavisa</div>
+    <h3>Patagonia Natural</h3>
+    <div class="meta">Gresie porțelanată<i class="d">·</i>120×260 cm<i class="d">·</i>Mat</div>
+    
+    <div class="foot">
+      <div class="price ">de la <b>389,00 lei</b> / m²</div>
+      <div class="sw"><i style="background:#d9cdbd"></i><i style="background:#7a5a3f"></i></div>
+    </div>
+  </div>
+</article>
+<article class="card">
+  <div class="ph">
+    <img src="img/parchet-09.jpg" alt="" style="">
+    <div class="tags"><span class="tag ">Nou</span></div>
+    <span class="fav"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg></span>
+  </div>
+  <div class="body">
+    <div class="brand">Haro</div>
+    <h3>Stejar Emilia Light Grey</h3>
+    <div class="meta">Parchet stratificat<i class="d">·</i>2200×180 mm</div>
+    
+    <div class="foot">
+      <div class="price ">de la <b>274,00 lei</b> / m²</div>
+      <div class="sw"><i style="background:#d7c6aa"></i><i style="background:#a98c63"></i><i style="background:#5d4630"></i></div>
+    </div>
+  </div>
+</article>
+<article class="card">
+  <div class="ph">
+    <img src="img/gresie-19.jpg" alt="" style="">
+    <div class="tags"><span class="tag v360">360°</span></div>
+    <span class="fav"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg></span>
+  </div>
+  <div class="body">
+    <div class="brand">Apavisa</div>
+    <h3>Zinc Green Hexagon</h3>
+    <div class="meta">Gresie porțelanată<i class="d">·</i>25×29 cm<i class="d">·</i>Relief</div>
+    
+    <div class="foot">
+      <div class="price ">de la <b>246,00 lei</b> / m²</div>
+      <div class="sw"><i style="background:#7fb3a3"></i><i style="background:#3c3c3c"></i><i style="background:#b9b3a6"></i></div>
+    </div>
+  </div>
+</article></div>
+</section>
+
+<section class="sec wrap">
+  <div class="grid viz">
+    <div class="tile lilac viz-main">
+      <span class="ring"></span><span class="ring r2"></span>
+      <div class="eyebrow" style="color:#4b4763">Vizualizator 360°</div>
+      <h2 class="serif">Curios cum arată <em>încăperea ta</em> cu produsele noastre?</h2>
+      <p>Alege camera, schimbă gresia, faianța sau parchetul și vezi rezultatul pe loc. Acum poți fi propriul tău designer.</p>
+      <div class="cta"><a class="btn"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="4"/><path d="M12 3c2.5 2.5 2.5 15.5 0 18M12 3c-2.5 2.5-2.5 15.5 0 18"/></svg> Deschide vizualizatorul</a><a class="link">Cum funcționează</a></div>
+      <div class="hand"><img src="img/home-02.png" alt=""></div>
+    </div>
+    <div class="tile viz-side">
+      <img src="img/gresie-12.jpg" alt="" style="object-position: 30% 50%">
+      <div class="cap"><div><span>Văzut în vizualizator</span><b>Sajonia<i class="d">·</i>Grespania</b></div><span class="round fill"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap">
+  <div class="sec-head">
+    <div><div class="eyebrow">Inspirație pe încăperi</div><h2 class="serif">Cumpără după <em>spațiu</em></h2></div>
+    <p>Nu știi de unde să începi? Pornește de la încăperea pe care o amenajezi și descoperă combinațiile recomandate de consultanții noștri.</p>
+  </div>
+  <div class="grid rooms">
+    <a class="tile room" style="grid-column: span 6; grid-row: span 2"><img src="img/gresie-16.jpg" alt=""><span class="lab">Baie <small>142 de produse</small><i><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></i></span></a>
+    <a class="tile room" style="grid-column: span 3"><img src="img/gresie-05.jpg" alt=""><span class="lab">Bucătărie<i><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></i></span></a>
+    <a class="tile room" style="grid-column: span 3"><img src="img/gresie-18.jpg" alt=""><span class="lab">Dormitor<i><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></i></span></a>
+    <a class="tile room" style="grid-column: span 3"><img src="img/gresie-23.jpg" alt=""><span class="lab">Living<i><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></i></span></a>
+    <a class="tile room" style="grid-column: span 3"><img src="img/gresie-09.jpg" alt=""><span class="lab">Terasă și piscină<i><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></i></span></a>
+  </div>
+</section>
+
+<section class="sec wrap">
+  <div class="grid well">
+    <div class="tile well-photo"><img src="img/home-03.jpg" alt="" style="object-position: 50% 60%"></div>
+    <div class="tile dark well-copy">
+      <div class="eyebrow" style="color:#a59d90">Wellness<i class="d">·</i>Jacuzzi Fusion</div>
+      <h2 class="serif">Wellness<br><em>la tine acasă.</em></h2>
+      <p>O fuziune a tot ceea ce ai nevoie: spațialitate, funcționalitate, frumusețe și relaxare. Hidromasaj, ozonoterapie, aromaterapie și lumini LED.</p>
+      <div class="specs">
+        <div><b>4</b><span>locuri</span></div>
+        <div><b>28</b><span>hidrojeturi</span></div>
+        <div><b>8</b><span>aerojeturi</span></div>
+        <div><b>795</b><span>litri</span></div>
+      </div>
+      <div class="cta"><a class="btn light">Vezi produsul <svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><a class="link" style="color:#fff"><svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg> Fișa tehnică (PDF)</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap">
+  <div class="sec-head">
+    <div><div class="eyebrow">Portofoliu</div><h2 class="serif">Lucrări <em>recente</em></h2></div>
+    <a class="link">Vezi portofoliul complet <svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+  </div>
+  <div class="grid port">
+    
+    <article class="tile proj">
+      <div class="ph"><img src="img/home-10.jpg" alt="" style="object-position:50% 60%"></div>
+      <div class="body"><h3>Baie cu marmură și lemn natural</h3><p>Cromatică atent aleasă, plăci ceramice cu aspect de marmură și obiecte sanitare care transmit confort.</p>
+        <div class="who"><span>Designer: <b>Diana Chilom</b></span><span>Timișoara</span></div></div>
+    </article>
+    <article class="tile proj">
+      <div class="ph"><img src="img/home-11.jpg" alt="" style="object-position:50% 70%"></div>
+      <div class="body"><h3>Baie la mansardă în nuanțe de ciment</h3><p>Un proiect inspirat de nuanțe neutre, din culorile cimentului natural, cu un aspect modern.</p>
+        <div class="who"><span>Designer: <b>Adina Rus</b></span><span>Arad</span></div></div>
+    </article>
+    <article class="tile proj">
+      <div class="ph"><img src="img/home-12.jpg" alt="" style="object-position:50% 60%"></div>
+      <div class="body"><h3>Eleganță în culorile pământului</h3><p>Plăci ceramice și mobilier în tonuri calde, pentru o baie luminoasă și primitoare.</p>
+        <div class="who"><span>Designer: <b>Dan Popa</b></span><span>Dumbrăvița</span></div></div>
+    </article>
+  </div>
+  <div class="tile brandbar">
+    <span class="eyebrow">Branduri în showroom</span>
+    <b>Marazzi</b><b>Apavisa</b><b>Grespania</b><b>Undefasa</b><b>Novabell</b><b>Kerasan</b><b>Artceram</b><b>Visobath</b><b>Haro</b>
+  </div>
+</section>
+
+<section class="sec wrap">
+  <div class="sec-head">
+    <div><div class="eyebrow">Showroomuri</div><h2 class="serif">Hai să povestim despre<br><em>casa ta.</em></h2></div>
+    <p>Consultanții noștri te ajută cu mostre, calcul de necesar și idei de amenajare. Luni – Vineri 09 – 18, Sâmbătă 10 – 14.</p>
+  </div>
+  <div class="grid shows">
+    
+    <div class="tile clay-soft show">
+      <div class="eyebrow">Showroom</div>
+      <h3>Timișoara</h3>
+      <ul><li><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.9-6.5-11a6.5 6.5 0 0 1 13 0c0 5.1-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg> Str. Petőfi Sándor nr. 1K, Dumbrăvița, jud. Timiș</li><li><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5V19a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg> 0726 255 902</li><li><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg> contact@pastelceramica.ro</li></ul>
+      <div class="cta"><a class="btn sm">Programează o vizită</a><a class="link" style="font-size:14px">Vezi pe hartă</a></div>
+    </div>
+    <div class="tile sky-soft show">
+      <div class="eyebrow">Showroom</div>
+      <h3>Arad</h3>
+      <ul><li><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.9-6.5-11a6.5 6.5 0 0 1 13 0c0 5.1-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg> Str. Mărășești nr. 52A, Arad, jud. Arad</li><li><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5V19a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg> 0738 842 828</li><li><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg> contact@pastelceramica.ro</li></ul>
+      <div class="cta"><a class="btn sm">Programează o vizită</a><a class="link" style="font-size:14px">Vezi pe hartă</a></div>
+    </div>
+    <div class="tile sage-soft show">
+      <div class="eyebrow">Showroom</div>
+      <h3>Cluj</h3>
+      <ul><li><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.9-6.5-11a6.5 6.5 0 0 1 13 0c0 5.1-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg> Calea Turzii nr. 178K, Cluj-Napoca, jud. Cluj</li><li><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5V19a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg> 0735 838 015</li><li><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg> contact@pastelceramica.ro</li></ul>
+      <div class="cta"><a class="btn sm">Programează o vizită</a><a class="link" style="font-size:14px">Vezi pe hartă</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap">
+  <div class="sec-head">
+    <div><div class="eyebrow">Blog<i class="d">·</i>Inspirație</div><h2 class="serif">Idei pentru <em>acasă</em></h2></div>
+    <a class="link">Toate articolele <svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+  </div>
+  <div class="grid journal">
+    
+    <article class="tile post">
+      <div class="ph"><img src="img/gresie-25.jpg" alt=""></div>
+      <div class="body"><div class="eyebrow">Tendințe<i class="d">·</i>7 min de citit</div><h3>Top 10 tendințe de design interior: cum să-ți amenajezi locuința în pas cu trendurile</h3><p>De la materiale naturale și piese durabile, la celebrarea individualității: decoruri armonioase, elegante și pline de căldură.</p><a class="link">Citește articolul <svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
+    </article>
+    <article class="tile post">
+      <div class="ph"><img src="img/home-09.jpg" alt=""></div>
+      <div class="body"><div class="eyebrow">Colecții<i class="d">·</i>4 min de citit</div><h3>Paper 41: ceramică ultra-subțire pentru decoruri cu personalitate</h3><p>Forme, culori și emoții care prind viață pe o ceramică extrem de subțire.</p><a class="link">Citește articolul <svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
+    </article>
+    <article class="tile post">
+      <div class="ph"><img src="img/gresie-15.jpg" alt=""></div>
+      <div class="body"><div class="eyebrow">Ghid<i class="d">·</i>6 min de citit</div><h3>Cum alegi gresia potrivită pentru baie</h3><p>Format, finisaj, antiderapare: ce contează cu adevărat înainte să comanzi.</p><a class="link">Citește articolul <svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
+    </article>
+  </div>
+</section>
+
+
+<section class="news wrap">
+  <div class="tile sand">
+    <div>
+      <div class="eyebrow">Newsletter</div>
+      <h2 class="serif" style="margin-top:12px">Fii primul care află despre<br>colecțiile noi și <em>ofertele</em> noastre.</h2>
+    </div>
+    <div>
+      <form>
+        <div class="input ph-txt">Adresa ta de e-mail</div>
+        <a class="btn">Abonează-mă <svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+      </form>
+      <p style="font-size:12.5px;color:var(--ink-2);margin-top:12px">Prin abonare ești de acord cu <u>Politica de confidențialitate</u>. Te poți dezabona oricând.</p>
+    </div>
+  </div>
+</section>
+<footer class="foot-main"><div class="wrap">
+  <div class="foot-cols">
+    <div>
+      
+  <a class="logo" href="#">
+    <span class="logo-mark"><i></i><i></i><i></i><i></i></span>
+    <span class="logo-type">PASTEL CERAMICA<span>Timișoara<i class="d">·</i>Arad<i class="d">·</i>Cluj</span></span>
+  </a>
+      <p class="foot-about">Gresie, faianță, obiecte sanitare, mobilier de baie și parchet de la branduri europene. Showroomuri în Timișoara, Arad și Cluj.</p>
+      <div class="foot-social"><a><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V7c0-.8.4-1.5 1.5-1.5H17V3h-2.5C12 3 10.5 4.8 10.5 7v1.5H8V11h2.5v10H14V11h2.5l.5-2.5H14Z"/></svg></a><a><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".6"/></svg></a></div>
+    </div>
+    <div><h4>Produse</h4><ul><li>Gresie și Faianță</li><li>Obiecte Sanitare</li><li>Mobilier Baie</li><li>Parchet Haro</li><li>Promoții</li><li>Vizualizator 360°</li></ul></div>
+    <div><h4>Informații</h4><ul><li>Livrare și ridicare</li><li>Modalități de plată</li><li>Retur și garanție</li><li>Întrebări frecvente</li><li>Portofoliu</li><li>Blog<i class="d">·</i>Inspirație</li></ul></div>
+    <div><h4>Legal</h4><ul><li>Termeni și condiții</li><li>Politica de confidențialitate</li><li>Politica de cookies</li><li>Setări cookies</li><li>ANPC</li><li>SOL<i class="d">·</i>Litigii online</li></ul></div>
+    <div><h4>Contact</h4><ul>
+      <li style="color:#fff;font-size:20px;font-weight:600">0726 255 902</li>
+      <li>contact@pastelceramica.ro</li>
+      <li style="margin-top:16px;color:#b9b1a4">Luni – Vineri: 09 – 18<br>Sâmbătă: 10 – 14</li>
+      <li style="margin-top:16px"><span class="link" style="font-size:14px;color:#fff">Vezi showroomurile <svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></li>
+    </ul></div>
+  </div>
+  <div class="foot-legal">
+    <span>© 2026 Pastel Ceramica. Toate drepturile rezervate.</span>
+    <div class="badges">
+      <span class="badge"><svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3 10h18M7 15h4"/></svg> Plată securizată<i class="d">·</i>Netopia</span>
+      <span class="badge"><svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h4.5L21 12.5V16h-8z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg> FAN Courier<i class="d">·</i>Sameday</span>
+      <span class="badge lt">ANPC<i class="d">·</i>SAL</span>
+      <span class="badge lt">SOL<i class="d">·</i>Soluționarea online a litigiilor</span>
+    </div>
+  </div>
+</div></footer>
+
+</body>
+</html>

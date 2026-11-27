@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Pastel Ceramica – Allmarble Saint Laurent</title>
+<link rel="stylesheet" href="css/base.css">
+<style>
+.pdp { grid-template-columns: repeat(12, 1fr); align-items: start; }
+.gal { grid-column: span 7; display: grid; gap: var(--gap); grid-template-columns: repeat(4, 1fr); }
+.gal .main { grid-column: span 4; height: 690px; }
+.gal .main .tags { position: absolute; left: 16px; top: 16px; display: flex; gap: 6px; }
+.gal .main .zoom { position: absolute; right: 16px; bottom: 16px; }
+.gal .main .count { position: absolute; left: 16px; bottom: 16px; }
+.gal .th { height: 200px; }
+.gal .wide { grid-column: span 2; height: 274px; padding: 28px 30px; display: flex; gap: 28px; }
+.gal .wide h3 { font-family: var(--serif); font-variation-settings: "SOFT" 100, "opsz" 72; font-weight: 400; font-size: 24px; line-height: 1.12; letter-spacing: -0.01em; margin-top: 10px; }
+.gal .wide p { font-size: 14px; color: var(--ink-2); margin-top: 8px; }
+.gal .wide .link { margin-top: 16px; font-size: 14px; }
+.gal .wide .dia { flex: none; width: 124px; display: grid; place-items: center; padding-left: 52px; padding-bottom: 14px; }
+.gal .th.on { outline: 2px solid var(--ink); outline-offset: -2px; }
+.gal .th.face img { transform: scale(3.4); transform-origin: 28% 92%; }
+.gal .th.fmt { background: var(--paper); display: grid; place-items: center; }
+.gal .th.v { padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
+.gal .th.v b { font-family: var(--serif); font-weight: 400; font-size: 19px; line-height: 1.15; letter-spacing: -0.01em; }
+.plate { width: 64px; height: 128px; border: 1.5px solid var(--ink); position: relative; background: var(--grout); }
+.plate::before { content: "120 cm"; position: absolute; left: -62px; top: 50%; transform: translateY(-50%); font: 500 11px var(--mono); color: var(--ink-2); }
+.plate::after { content: "60 cm"; position: absolute; left: 50%; bottom: -22px; transform: translateX(-50%); font: 500 11px var(--mono); color: var(--ink-2); white-space: nowrap; }
+
+.buy { grid-column: span 5; padding: 36px 40px 36px; }
+.buy .top { display: flex; justify-content: space-between; align-items: center; }
+.buy .top small { font: 500 12px var(--mono); color: var(--ink-3); }
+.buy h1 { font-size: 46px; line-height: 1.04; margin-top: 12px; }
+.buy .sub { color: var(--ink-2); margin-top: 10px; font-size: 15.5px; }
+.pr { margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--line-soft); display: flex; align-items: baseline; gap: 12px; }
+.pr b { font-size: 40px; font-weight: 600; letter-spacing: -0.025em; color: var(--terracotta); font-variant-numeric: lining-nums tabular-nums; line-height: 1; }
+.pr b small { font-size: 17px; font-weight: 500; letter-spacing: 0; }
+.pr s { color: var(--ink-3); font-size: 17px; }
+.pr .tag { align-self: center; }
+.pr-note { margin-top: 10px; font-size: 13.5px; color: var(--ink-2); }
+.pr-note b { color: var(--ink); font-weight: 600; }
+
+.opt { margin-top: 22px; }
+.opt h4 { font-size: 13px; font-weight: 600; margin-bottom: 10px; display: flex; justify-content: space-between; }
+.opt h4 span { font-weight: 400; color: var(--ink-2); }
+.opt .row { display: flex; gap: 6px; flex-wrap: wrap; }
+.pill { height: 42px; padding: 0 16px; border: 1px solid var(--line); border-radius: var(--r); display: inline-flex; align-items: center; font-size: 14px; font-weight: 500; background: var(--white); font-variant-numeric: tabular-nums; }
+.pill.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.pill.off { color: var(--ink-3); background: transparent; text-decoration: line-through; }
+.vars { display: flex; gap: 8px; }
+.vars i { width: 52px; height: 52px; border-radius: var(--r); display: block; border: 1px solid rgba(31,28,25,.12); background-size: cover; }
+.vars i.on { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.calc { margin-top: 24px; border-radius: var(--r); background: var(--clay-soft); padding: 22px 22px 20px; }
+.calc h4 { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; }
+.calc h4 small { margin-left: auto; font-weight: 400; font-size: 13px; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
+.calc .io { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+.calc .input { justify-content: space-between; font-weight: 600; font-size: 17px; border-color: transparent; }
+.calc .input small { font-weight: 400; font-size: 13px; color: var(--ink-3); }
+.calc .field label { font-weight: 500; color: var(--ink-2); }
+.calc .chk { display: flex; align-items: center; gap: 10px; font-size: 14px; margin-top: 14px; }
+.calc .res { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(31,28,25,.12); display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; color: var(--ink-2); }
+.calc .res b { font-size: 17px; color: var(--ink); font-weight: 600; }
+
+.add { margin-top: 16px; display: grid; grid-template-columns: 150px 1fr; gap: 8px; }
+.step { height: 56px; border: 1px solid var(--ink); border-radius: var(--r); display: flex; align-items: center; justify-content: space-between; padding: 0 14px; font-weight: 600; background: var(--white); }
+.step small { display: block; font-size: 11px; font-weight: 500; color: var(--ink-3); text-align: center; line-height: 1; margin-top: 2px; }
+.add .btn { height: 56px; font-size: 16px; justify-content: space-between; padding: 0 22px; }
+.add .btn span { display: inline-flex; gap: 10px; align-items: center; }
+.alt { margin-top: 8px; display: grid; grid-template-columns: 1fr 1fr 52px; gap: 8px; }
+.alt .btn { height: 48px; padding: 0 12px; font-size: 14px; }
+
+.avail { margin-top: 26px; border-top: 1px solid var(--line-soft); }
+.avail li { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line-soft); font-size: 14.5px; }
+.avail li span:first-child { display: inline-flex; gap: 10px; align-items: center; font-weight: 500; }
+.perks { margin-top: 20px; display: flex; flex-direction: column; gap: 12px; font-size: 14px; color: var(--ink-2); }
+.perks li { display: flex; gap: 12px; align-items: center; }
+.perks b { color: var(--ink); font-weight: 600; }
+
+/* details */
+.det { grid-template-columns: repeat(12, 1fr); margin-top: 72px; align-items: start; }
+.info { grid-column: span 8; padding: 0 48px 48px; }
+.tabs2 { display: flex; gap: 34px; border-bottom: 1px solid var(--line-soft); margin: 0 -48px; padding: 0 48px; font-weight: 600; font-size: 15px; }
+.tabs2 span { padding: 22px 0 20px; border-bottom: 2px solid transparent; margin-bottom: -1px; color: var(--ink-2); }
+.tabs2 span.on { color: var(--ink); border-color: var(--ink); }
+.info h2 { font-size: 36px; line-height: 1.1; margin-top: 40px; }
+.info p { margin-top: 16px; color: var(--ink-2); max-width: 680px; font-size: 16.5px; line-height: 1.6; }
+.spec { margin-top: 36px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
+.spec div { display: flex; justify-content: space-between; padding: 13px 0; border-bottom: 1px solid var(--line-soft); font-size: 14.5px; }
+.spec div span { color: var(--ink-2); }
+.spec div b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.docs { margin-top: 28px; display: flex; gap: 8px; }
+.docs a { height: 48px; padding: 0 18px; border: 1px solid var(--line); border-radius: var(--r); display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; }
+.docs small { color: var(--ink-3); }
+
+.side { grid-column: span 4; display: grid; gap: var(--gap); }
+.side .v { padding: 32px; min-height: 250px; display: flex; flex-direction: column; }
+.side .v h3 { font-family: var(--serif); font-variation-settings: "SOFT" 100, "opsz" 144; font-weight: 300; font-size: 34px; line-height: 1.06; letter-spacing: -0.02em; margin-top: 12px; }
+.side .v .btn { margin-top: auto; align-self: flex-start; }
+.side .x { padding: 28px 32px; }
+.side .x h4 { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.side .x p { font-size: 13.5px; color: var(--ink-2); margin-top: 6px; }
+.mini { display: flex; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line-soft); }
+.mini:last-child { border: 0; padding-bottom: 0; }
+.mini .im { width: 60px; height: 60px; border-radius: var(--r); flex: none; display: grid; place-items: center; font: 600 10px var(--mono); color: var(--ink-2); text-align: center; line-height: 1.2; }
+.mini b { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.25; }
+.mini span { font-size: 13px; color: var(--ink-2); }
+.mini .round { margin-left: auto; width: 38px; height: 38px; }
+.prods { grid-template-columns: repeat(4, 1fr); }
+
+/* cart drawer */
+.veil { position: absolute; inset: 0; background: rgba(31,28,25,.5); z-index: 5; }
+.drawer { position: absolute; top: 0; right: 0; width: 500px; height: 900px; background: var(--paper); z-index: 6; display: flex; flex-direction: column; }
+.dr-head { padding: 26px 32px 22px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line-soft); }
+.dr-head h2 { font-size: 30px; line-height: 1; }
+.dr-head h2 small { font-family: var(--sans); font-size: 14px; color: var(--ink-2); letter-spacing: 0; margin-left: 8px; font-weight: 400; }
+.dr-ok { margin: 16px 32px 0; padding: 12px 16px; border-radius: var(--r); background: var(--sage-soft); display: flex; gap: 10px; align-items: center; font-size: 14px; font-weight: 500; color: #2f4d3a; }
+.dr-items { padding: 6px 32px 0; flex: 1; }
+.ci { display: grid; grid-template-columns: 92px 1fr; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--line-soft); }
+.ci .im { width: 92px; height: 92px; border-radius: var(--r); overflow: hidden; }
+.ci .brand { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+.ci h3 { font-family: var(--serif); font-weight: 400; font-size: 19px; line-height: 1.2; letter-spacing: -0.01em; margin-top: 2px; }
+.ci .meta { font-size: 13px; color: var(--ink-2); margin-top: 3px; }
+.ci .row { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+.ci .step { height: 38px; width: 124px; padding: 0 10px; border-color: var(--line); font-size: 14px; }
+.ci .step .ico { width: 14px; height: 14px; }
+.ci .row b { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ci .rm { font-size: 12.5px; color: var(--ink-3); text-decoration: underline; text-underline-offset: 3px; }
+.dr-up { margin: 18px 32px 0; padding: 14px 16px; border-radius: var(--r); background: var(--grout); display: flex; gap: 14px; align-items: center; }
+.dr-up .mini { padding: 0; border: 0; flex: 1; }
+.dr-foot { padding: 20px 32px 28px; border-top: 1px solid var(--line-soft); }
+.dr-foot .tot { display: flex; justify-content: space-between; align-items: baseline; }
+.dr-foot .tot span { font-size: 15px; font-weight: 600; }
+.dr-foot .tot b { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.dr-foot p { font-size: 13px; color: var(--ink-2); margin-top: 4px; }
+.dr-foot .btn { margin-top: 16px; height: 56px; font-size: 16px; }
+.dr-foot .sec2 { margin-top: 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dr-foot .sec2 .btn { margin-top: 0; height: 46px; font-size: 14px; }
+</style>
+</head>
+<body data-h="900" style="height:900px;overflow:hidden;position:relative">
+
+
+<div class="util"><div class="wrap">
+  <ul>
+    <li><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h4.5L21 12.5V16h-8z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg> Livrare paletizată în toată țara</li>
+    <li><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="11" height="11"/><path d="M9 15v5h11V9h-5"/></svg> Mostre disponibile în showroom</li>
+  </ul>
+  <ul>
+    <li><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.9-6.5-11a6.5 6.5 0 0 1 13 0c0 5.1-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg> Showroomuri: <b>Timișoara<i class="d">·</i>Arad<i class="d">·</i>Cluj</b></li>
+    <li><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> L–V 09–18<i class="d">·</i>S 10–14</li>
+    <li><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5V19a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg> <b>0726 255 902</b></li>
+  </ul>
+</div></div>
+<header class="head"><div class="wrap">
+  <div class="head-top">
+    
+  <a class="logo" href="#">
+    <span class="logo-mark"><i></i><i></i><i></i><i></i></span>
+    <span class="logo-type">PASTEL CERAMICA<span>Timișoara<i class="d">·</i>Arad<i class="d">·</i>Cluj</span></span>
+  </a>
+    <div class="search"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Caută produse, colecții sau branduri…<kbd>Caută</kbd></div>
+    <div class="acts">
+      <a href="#" class="v360"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="4"/><path d="M12 3c2.5 2.5 2.5 15.5 0 18M12 3c-2.5 2.5-2.5 15.5 0 18"/></svg> Vizualizator 360°</a>
+      <a href="#"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg> Cont</a>
+      <a href="#"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg></a>
+      <a href="#"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="count">2</span> Coș</a>
+    </div>
+  </div>
+  <div class="head-nav">
+    <nav class="nav">
+      <a href="#" class="on ">Gresie și Faianță<svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a><a href="#" class=" ">Obiecte Sanitare<svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a><a href="#" class=" ">Mobilier Baie<svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a><a href="#" class=" ">Parchet<svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a><a href="#" class=" ">Branduri</a><a href="#" class=" promo">Promoții</a>
+    </nav>
+    <nav class="nav sec2"><a href="#">Inspirație</a><a href="#">Portofoliu</a><a href="#">Showroomuri</a><a href="#">Contact</a></nav>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="crumbs"><span>Acasă</span><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span>Gresie și Faianță</span><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span>Marazzi</span><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span>Allmarble</span><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><b>Allmarble Saint Laurent 60×120</b></div>
+
+  <div class="grid pdp">
+    <div class="gal">
+      <div class="tile main">
+        <img src="img/gresie-03.jpg" alt="">
+        <div class="tags"><span class="tag sale">−15%</span><span class="tag">În stoc</span></div>
+        <span class="tag count num">1 / 6</span>
+        <span class="round paper zoom"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+      </div>
+      <div class="tile th on"><img src="img/gresie-03.jpg" alt=""></div>
+      <div class="tile th face"><img src="img/gresie-03.jpg" alt=""></div>
+      <div class="tile th"><img src="img/home-06.jpg" alt="" style="object-position:50% 80%"></div>
+      <div class="tile lilac th v"><span class="round"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="4"/><path d="M12 3c2.5 2.5 2.5 15.5 0 18M12 3c-2.5 2.5-2.5 15.5 0 18"/></svg></span><b>Vezi placa în Vizualizatorul 360°</b></div>
+      <div class="tile wide">
+        <div class="dia"><div class="plate"></div></div>
+        <div><div class="eyebrow">Format și ambalare</div><h3 style="white-space:nowrap;font-size:21px">60×120 cm<br>rectificată, 10 mm</h3><p>2 plăci / cutie = 1,44 m²<br>31 kg / cutie<br>32 de cutii / palet</p></div>
+      </div>
+      <div class="tile sage wide" style="flex-direction:column;gap:0">
+        <div class="eyebrow" style="color:#40493a">Mostre</div><h3>Vrei să vezi placa la tine acasă?</h3><p style="color:#40493a">Comandă o mostră 20×20 cm sau vino în showroom să o vezi la lumină naturală.</p>
+        <a class="link" style="margin-top:auto;align-self:flex-start">Comandă o mostră <svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+
+    <div class="tile buy">
+      <div class="top"><div class="eyebrow">Marazzi<i class="d">·</i>Colecția Allmarble</div><small>Cod PC-10482</small></div>
+      <h1 class="serif">Allmarble <em>Saint Laurent</em></h1>
+      <p class="sub">Gresie porțelanată rectificată cu aspect de marmură neagră, pentru pardoseală și perete.</p>
+
+      <div class="pr"><b>219,00 <small>lei / m²</small></b><s class="num">259,00 lei</s><span class="tag sale">Economisești 15%</span></div>
+      <p class="pr-note"><b class="num">315,36 lei / cutie</b><i class="d">·</i>1 cutie = 1,44 m² (2 plăci)<i class="d">·</i>TVA inclus</p>
+
+      <div class="opt"><h4>Format <span>60×120 cm</span></h4>
+        <div class="row"><span class="pill">60×60</span><span class="pill on">60×120</span><span class="pill">120×120</span><span class="pill off">120×278</span></div></div>
+      <div class="opt"><h4>Finisaj <span>Lux (lucios)</span></h4>
+        <div class="row"><span class="pill on">Lux</span><span class="pill">Mat</span><span class="pill">Silk</span></div></div>
+
+      <div class="calc">
+        <h4><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg> Calculator de necesar <small>Cum măsor?</small></h4>
+        <div class="io">
+          <div class="field"><label>Suprafața de acoperit</label><div class="input focus num">24 <small>m²</small></div></div>
+          <div class="field"><label>Cantitate necesară</label><div class="input num">19 <small>cutii<i class="d">·</i>27,36 m²</small></div></div>
+        </div>
+        <div class="chk"><span class="cb on"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span> Adaugă 10% rezervă pentru tăieturi și pierderi</div>
+        <div class="res"><span>38 de plăci<i class="d">·</i>aprox. 590 kg</span><span>Total <b class="num">5.991,84 lei</b></span></div>
+      </div>
+
+      <div class="add">
+        <div class="step"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg><span class="num">19<small>cutii</small></span><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div>
+        <a class="btn"><span><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg> Adaugă în coș</span><span class="num">5.991,84 lei</span></a>
+      </div>
+      <div class="alt">
+        <a class="btn ghost"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="11" height="11"/><path d="M9 15v5h11V9h-5"/></svg> Comandă o mostră</a>
+        <a class="btn ghost"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg> Solicită ofertă</a>
+        <a class="btn ghost" style="padding:0"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg></a>
+      </div>
+
+      <ul class="avail">
+        <li><span><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.9-6.5-11a6.5 6.5 0 0 1 13 0c0 5.1-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg> Showroom Timișoara</span><span class="stock">În stoc<i class="d">·</i>42 de cutii</span></li>
+        <li><span><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.9-6.5-11a6.5 6.5 0 0 1 13 0c0 5.1-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg> Showroom Arad</span><span class="stock">În stoc<i class="d">·</i>18 cutii</span></li>
+        <li><span><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.9-6.5-11a6.5 6.5 0 0 1 13 0c0 5.1-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg> Showroom Cluj</span><span class="stock order">La comandă<i class="d">·</i>7–10 zile</span></li>
+      </ul>
+      <ul class="perks">
+        <li><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h4.5L21 12.5V16h-8z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg> <span><b>Livrare paletizată</b> în 3–5 zile lucrătoare, oriunde în țară</span></li>
+        <li><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v10h16V10M3 10l2-6h14l2 6M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M10 20v-5h4v5"/></svg> <span><b>Ridicare gratuită</b> din showroom</span></li>
+        <li><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.3 2.9 7.7 7 9.5 4.1-1.8 7-5.2 7-9.5V6l-7-3Z"/><path d="m9 12 2.2 2.2L15 10.5"/></svg> <span><b>Plată securizată</b> cu cardul sau prin transfer bancar</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid det">
+    <div class="tile info">
+      <div class="tabs2"><span class="on">Descriere</span><span>Specificații tehnice</span><span>Livrare și retur</span><span>Documente (3)</span><span>Întrebări (4)</span></div>
+      <h2 class="serif">Eleganța marmurei, fără <em>grijile</em> ei.</h2>
+      <p>Allmarble reinterpretează cele mai apreciate marmuri naturale într-o gresie porțelanată rezistentă, ușor de întreținut. Saint Laurent aduce un negru profund, traversat de vene albe și aurii, pentru spații cu personalitate: livinguri, băi, holuri sau spații comerciale.</p>
+      <div class="spec">
+        <div><span>Brand</span><b>Marazzi<i class="d">·</i>Italia</b></div><div><span>Colecție</span><b>Allmarble</b></div><div><span>Material</span><b>Gresie porțelanată</b></div><div><span>Format</span><b>60×120 cm</b></div><div><span>Grosime</span><b>10 mm</b></div><div><span>Finisaj</span><b>Lux (lucios)</b></div><div><span>Margini</span><b>Rectificate</b></div><div><span>Utilizare</span><b>Interior<i class="d">·</i>pardoseală și perete</b></div><div><span>Rezistență la îngheț</span><b>Da</b></div><div><span>Plăci / cutie</span><b>2</b></div><div><span>m² / cutie</span><b>1,44</b></div><div><span>Greutate / cutie</span><b>31 kg</b></div>
+      </div>
+      <div class="docs">
+        <a><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6V3Z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg> Fișă tehnică <small>PDF<i class="d">·</i>1,2 MB</small></a>
+        <a><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6V3Z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg> Catalog Allmarble <small>PDF<i class="d">·</i>18 MB</small></a>
+        <a><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6V3Z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg> Ghid de montaj <small>PDF</small></a>
+      </div>
+    </div>
+    <div class="side">
+      <div class="tile lilac v">
+        <div class="eyebrow" style="color:#4b4763">Vizualizator 360°</div>
+        <h3>Vezi cum arată Saint Laurent în camera ta.</h3>
+        <a class="btn sm"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="4"/><path d="M12 3c2.5 2.5 2.5 15.5 0 18M12 3c-2.5 2.5-2.5 15.5 0 18"/></svg> Deschide vizualizatorul</a>
+      </div>
+      <div class="tile x">
+        <h4>Ai nevoie și de</h4>
+        <p>Recomandate de consultanții noștri pentru montajul acestei plăci.</p>
+        <div style="margin-top:10px">
+          <div class="mini"><div class="im tile sand">ADEZIV<br>C2TE S1</div><div><b>Adeziv flexibil pentru plăci mari</b><span>25 kg<i class="d">·</i>78,00 lei</span></div><span class="round"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></div>
+          <div class="mini"><div class="im tile sky">CHIT<br>2 kg</div><div><b>Chit de rosturi antracit</b><span>2 kg<i class="d">·</i>46,00 lei</span></div><span class="round"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></div>
+          <div class="mini"><div class="im tile sage">CLIPS<br>1 mm</div><div><b>Sistem de nivelare, 100 buc.</b><span>1 mm<i class="d">·</i>59,00 lei</span></div><span class="round"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="sec" style="padding-top:72px">
+    <div class="sec-head">
+      <div><div class="eyebrow">Din aceeași colecție și alternative</div><h2 class="serif">Se potrivește <em>cu</em></h2></div>
+      <a class="link">Vezi colecția Allmarble <svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="grid prods">
+<article class="card">
+  <div class="ph">
+    <img src="img/gresie-16.jpg" alt="" style="">
+    
+    <span class="fav"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg></span>
+  </div>
+  <div class="body">
+    <div class="brand">Marazzi</div>
+    <h3>Allmarble Statuario</h3>
+    <div class="meta">Gresie porțelanată<i class="d">·</i>60×120 cm<i class="d">·</i>Lux</div>
+    <div class="stock ">În stoc<i class="d">·</i>Timișoara</div>
+    <div class="foot">
+      <div class="price ">de la <b>229,00 lei</b> / m²</div>
+      <div class="sw"><i style="background:#f0eee9"></i><i style="background:#8f8a84"></i></div>
+    </div>
+  </div>
+</article>
+<article class="card">
+  <div class="ph">
+    <img src="img/gresie-13.jpg" alt="" style="">
+    <div class="tags"><span class="tag ">Nou</span></div>
+    <span class="fav"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg></span>
+  </div>
+  <div class="body">
+    <div class="brand">Marazzi</div>
+    <h3>Allmarble Capraia</h3>
+    <div class="meta">Gresie porțelanată<i class="d">·</i>120×278 cm<i class="d">·</i>Mat</div>
+    <div class="stock order">La comandă<i class="d">·</i>10–14 zile</div>
+    <div class="foot">
+      <div class="price ">de la <b>412,00 lei</b> / m²</div>
+      <div class="sw"><i style="background:#d9cdbd"></i><i style="background:#7a5a3f"></i></div>
+    </div>
+  </div>
+</article>
+<article class="card">
+  <div class="ph">
+    <img src="img/gresie-20.jpg" alt="" style="">
+    <div class="tags"><span class="tag sale">−10%</span></div>
+    <span class="fav"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg></span>
+  </div>
+  <div class="body">
+    <div class="brand">Undefasa</div>
+    <h3>Larvik Negro</h3>
+    <div class="meta">Gresie porțelanată<i class="d">·</i>60×120 cm<i class="d">·</i>Lucios</div>
+    <div class="stock ">În stoc<i class="d">·</i>Arad, Cluj</div>
+    <div class="foot">
+      <div class="price sale">de la <s class="num">196,00</s><b>176,00 lei</b> / m²</div>
+      <div class="sw"><i style="background:#1d1d1f"></i><i style="background:#e8e4dc"></i></div>
+    </div>
+  </div>
+</article>
+<article class="card">
+  <div class="ph">
+    <img src="img/parchet-07.jpg" alt="" style="">
+    
+    <span class="fav"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg></span>
+  </div>
+  <div class="body">
+    <div class="brand">Haro</div>
+    <h3>Stejar Afumat Universal</h3>
+    <div class="meta">Parchet stratificat<i class="d">·</i>2200×240 mm</div>
+    <div class="stock ">În stoc<i class="d">·</i>Timișoara</div>
+    <div class="foot">
+      <div class="price ">de la <b>318,00 lei</b> / m²</div>
+      <div class="sw"><i style="background:#4a3626"></i><i style="background:#a98c63"></i></div>
+    </div>
+  </div>
+</article></div>
+  </section>
+</main>
+
+<section class="news wrap">
+  <div class="tile sand">
+    <div>
+      <div class="eyebrow">Newsletter</div>
+      <h2 class="serif" style="margin-top:12px">Fii primul care află despre<br>colecțiile noi și <em>ofertele</em> noastre.</h2>
+    </div>
+    <div>
+      <form>
+        <div class="input ph-txt">Adresa ta de e-mail</div>
+        <a class="btn">Abonează-mă <svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+      </form>
+      <p style="font-size:12.5px;color:var(--ink-2);margin-top:12px">Prin abonare ești de acord cu <u>Politica de confidențialitate</u>. Te poți dezabona oricând.</p>
+    </div>
+  </div>
+</section>
+<footer class="foot-main"><div class="wrap">
+  <div class="foot-cols">
+    <div>
+      
+  <a class="logo" href="#">
+    <span class="logo-mark"><i></i><i></i><i></i><i></i></span>
+    <span class="logo-type">PASTEL CERAMICA<span>Timișoara<i class="d">·</i>Arad<i class="d">·</i>Cluj</span></span>
+  </a>
+      <p class="foot-about">Gresie, faianță, obiecte sanitare, mobilier de baie și parchet de la branduri europene. Showroomuri în Timișoara, Arad și Cluj.</p>
+      <div class="foot-social"><a><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V7c0-.8.4-1.5 1.5-1.5H17V3h-2.5C12 3 10.5 4.8 10.5 7v1.5H8V11h2.5v10H14V11h2.5l.5-2.5H14Z"/></svg></a><a><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".6"/></svg></a></div>
+    </div>
+    <div><h4>Produse</h4><ul><li>Gresie și Faianță</li><li>Obiecte Sanitare</li><li>Mobilier Baie</li><li>Parchet Haro</li><li>Promoții</li><li>Vizualizator 360°</li></ul></div>
+    <div><h4>Informații</h4><ul><li>Livrare și ridicare</li><li>Modalități de plată</li><li>Retur și garanție</li><li>Întrebări frecvente</li><li>Portofoliu</li><li>Blog<i class="d">·</i>Inspirație</li></ul></div>
+    <div><h4>Legal</h4><ul><li>Termeni și condiții</li><li>Politica de confidențialitate</li><li>Politica de cookies</li><li>Setări cookies</li><li>ANPC</li><li>SOL<i class="d">·</i>Litigii online</li></ul></div>
+    <div><h4>Contact</h4><ul>
+      <li style="color:#fff;font-size:20px;font-weight:600">0726 255 902</li>
+      <li>contact@pastelceramica.ro</li>
+      <li style="margin-top:16px;color:#b9b1a4">Luni – Vineri: 09 – 18<br>Sâmbătă: 10 – 14</li>
+      <li style="margin-top:16px"><span class="link" style="font-size:14px;color:#fff">Vezi showroomurile <svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></li>
+    </ul></div>
+  </div>
+  <div class="foot-legal">
+    <span>© 2026 Pastel Ceramica. Toate drepturile rezervate.</span>
+    <div class="badges">
+      <span class="badge"><svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3 10h18M7 15h4"/></svg> Plată securizată<i class="d">·</i>Netopia</span>
+      <span class="badge"><svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h4.5L21 12.5V16h-8z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg> FAN Courier<i class="d">·</i>Sameday</span>
+      <span class="badge lt">ANPC<i class="d">·</i>SAL</span>
+      <span class="badge lt">SOL<i class="d">·</i>Soluționarea online a litigiilor</span>
+    </div>
+  </div>
+</div></footer>
+
+<div class="veil"></div>
+<aside class="drawer">
+  <div class="dr-head"><h2 class="serif">Coșul tău <small>2 produse</small></h2><span class="round"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></span></div>
+  <div class="dr-ok"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> Allmarble Saint Laurent a fost adăugat în coș.</div>
+  <div class="dr-items">
+    <div class="ci">
+      <div class="im"><img src="img/gresie-03.jpg" alt=""></div>
+      <div>
+        <div class="brand">Marazzi</div>
+        <h3>Allmarble Saint Laurent</h3>
+        <div class="meta">60×120 cm<i class="d">·</i>Lux<i class="d">·</i>19 cutii = 27,36 m²</div>
+        <div class="row"><div class="step"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg><span class="num">19 cutii</span><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div><b>5.991,84 lei</b></div>
+      </div>
+    </div>
+    <div class="ci">
+      <div class="im"><img src="img/sanitare-12.jpg" alt=""></div>
+      <div>
+        <div class="brand">Artceram</div>
+        <h3>Lavoar pe blat Cup Ø 46 cm</h3>
+        <div class="meta">Ceramică<i class="d">·</i>Alb lucios</div>
+        <div class="row"><div class="step"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg><span class="num">1 buc.</span><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div><b>1.240,00 lei</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="dr-up">
+    <div class="mini"><div class="im tile sand">ADEZIV<br>C2TE S1</div><div><b>Adeziv flexibil pentru plăci mari</b><span>6 saci × 25 kg<i class="d">·</i>78,00 lei / sac</span></div></div>
+    <a class="btn sm ghost">Adaugă</a>
+  </div>
+  <div class="dr-foot">
+    <div class="tot"><span>Subtotal</span><b>7.231,84 lei</b></div>
+    <p>TVA inclus. Livrarea și reducerile se calculează la finalizarea comenzii.</p>
+    <a class="btn block">Finalizează comanda <svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+    <div class="sec2"><a class="btn ghost">Vezi coșul</a><a class="btn ghost">Solicită ofertă pentru coș</a></div>
+  </div>
+</aside>
+
+</body>
+</html>
